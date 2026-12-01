@@ -169,4 +169,3 @@ BOOL TerminateProcess(HANDLE hProcess, UINT uExitCode);
 
 - **`HANDLE hProcess`**: The process's handle we want to terminate.
 - **`UINT ExitCode`**: The exit status code returned when the process terminates.
-
