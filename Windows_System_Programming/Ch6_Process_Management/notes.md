@@ -157,6 +157,36 @@ DWORD WaitForSingleObject(
 
 - **`WAIT_FAILED`**: Function failed due to an invalid handle or error
 
+
+## GetProcessTimes()
+
+- used to find out the amount of time the process has consumed.
+
+## Arguments 
+
+```c
+BOOL GetProcessTimes(
+  [in]  HANDLE     hProcess,
+  [out] LPFILETIME lpCreationTime,
+  [out] LPFILETIME lpExitTime,
+  [out] LPFILETIME lpKernelTime,
+  [out] LPFILETIME lpUserTime
+);
+```
+
+* **`hProcess` (`[in]`):** Handle to the process, requiring `PROCESS_QUERY_INFORMATION` or `PROCESS_QUERY_LIMITED_INFORMATION` rights (or `GetCurrentProcess()`).
+* **`lpCreationTime` / `lpExitTime` (`[out]`):** Pointers to `FILETIME` structures for creation and exit timestamps (exit time is undefined if the process is active).
+* **`lpKernelTime` / `lpUserTime` (`[out]`):** Pointers to `FILETIME` structures for total kernel-mode and user-mode execution times across all threads.
+
+## Return Value
+
+-  **Nonzero on success**: `0` (or `FALSE`) on failure. Call `GetLastError()` for details.
+
+
+
+
+
+
 ## TerminateProcess()
 
 - Used to terminate the process using the process's handle.

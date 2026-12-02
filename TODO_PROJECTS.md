@@ -3,7 +3,25 @@
 1. checkout chatgpt win32 projects section and build one (GOOD ONE PROPER OFFENSIVE CODE)
 2. checkout the codecrafters 73 top system programming projects (link in the `system_programming_projects.md`).
     - there is a audio programming project.
-    - so use that project and try to connect it with a malware perspective
+    - so use that project and try to connect it with a malware 
+    perspective
+
+## related to the audio + malware project
+
+```
+
+The Flagship Idea: Acoustic Covert C2 & Exfiltration Framework
+
+This project uses the victim machine's speakers and microphone to transmit data via near-ultrasonic frequencies (18 kHz – 22 kHz)—inaudible to most adult humans, yet easily picked up by standard hardware.
+
+Why it Impresses Recruiters:
+
+• Audio Engineering: Proves you can do real-time DSP (Fast Fourier Transforms, modulation) without external heavy libraries.
+• Offensive Security: Demonstrates understanding of air-gapped networks, covert channels, and bypassing traditional network monitoring (firewalls/IDS).
+• Systems C++: Requires interacting directly with OS audio subsystems (WASAPI on Windows or CoreAudio on macOS) and stealthy process injection/hooking.
+```
+
+
 3. build a debugger
 4. checkout the codecrafters 73 top system programming projects (link in the `system_programming_projects.md`).
     - try to build a bitorrent client
