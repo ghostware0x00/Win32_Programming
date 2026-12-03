@@ -35,3 +35,40 @@ HANDLE CreateThread(
   * `CREATE_SUSPENDED`: Thread starts suspended until `ResumeThread` is called.
   * `STACK_SIZE_PARAM_IS_A_RESERVATION`: `dwStackSize` specifies the initial reserve size rather than commit size.
 * **`lpThreadId`**: Pointer to a `DWORD` variable that receives the thread identifier. Pass `NULL` on modern Windows versions if you do not need the ID.
+
+
+## SuspendThread()
+
+- suspending a thread means temporarily pausing the execution of a thread 
+  - increments the thread's suspend count by 1 and holds the user-mode execution.
+  - thread remains suspended until the suspend count becomes 0.
+## Arguments required
+
+```c
+DWORD SuspendThread(
+  [in] HANDLE hThread
+);
+```
+* **Parameter (`hThread`)**: A valid handle to the thread you want to pause or restart. Do not pass a process handle (`hProcess`), as that will cause an invalid handle error.
+  * **Required Access Right**: If you obtain the handle via `OpenThread`, you must request at least `THREAD_SUSPEND_RESUME` (or `THREAD_ALL_ACCESS`). Handles returned directly by `CreateThread` or `CreateProcess` (`PROCESS_INFORMATION.hThread`) already have full access.
+## Return Value
+- Both return the thread's previous suspend count as a `DWORD` on success, or `(DWORD)-1` (`0xFFFFFFFF`) on failure. Call `GetLastError()` to inspect failures.
+
+## ResumeThread()
+
+- resuming a thread means allowing it to run from the point it got suspended in the first place.
+  - decrements the suspend count of the thread by 1.
+  - if the count reaches 0, the thread resumes its execution.
+
+## Arguments
+
+```c
+DWORD ResumeThread(
+  [in] HANDLE hThread
+);
+```
+
+* **Parameter (`hThread`)**: A valid handle to the thread you want to pause or restart. Do not pass a process handle (`hProcess`), as that will cause an invalid handle error.
+  * **Required Access Right**: If you obtain the handle via `OpenThread`, you must request at least `THREAD_SUSPEND_RESUME` (or `THREAD_ALL_ACCESS`). Handles returned directly by `CreateThread` or `CreateProcess` (`PROCESS_INFORMATION.hThread`) already have full access.
+## Return Value
+- Both return the thread's previous suspend count as a `DWORD` on success, or `(DWORD)-1` (`0xFFFFFFFF`) on failure. Call `GetLastError()` to inspect failures.
